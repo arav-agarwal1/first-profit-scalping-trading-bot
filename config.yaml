@@ -1,0 +1,48 @@
+# Strategy and risk parameters for meanreversion_v1.
+# All numeric thresholds live here — never hardcode in src/.
+
+strategy:
+  name: meanreversion_v1
+  bar_size: "5Min"
+
+universe:
+  symbols:
+    - SPY
+    - QQQ
+    - IWM
+    - AAPL
+    - MSFT
+    - NVDA
+    - AMZN
+    - GOOGL
+    - META
+    - TSLA
+    - AMD
+    - JPM
+
+indicators:
+  rsi_period: 14
+  ema_period: 20
+  volume_avg_period: 20
+  volume_multiplier: 1.5   # signal bar volume must exceed this × rolling avg
+  rsi_oversold: 30         # RSI must cross UP through this level to trigger
+
+entry:
+  max_spread_pct: 0.0005   # bid-ask spread limit as fraction of mid (0.05%)
+
+exit:
+  take_profit_pct: 0.005   # +0.50% above entry
+  stop_loss_pct: 0.003     # −0.30% below entry
+  time_stop_minutes: 30    # close at market if neither TP nor SL hit within this window
+
+risk:
+  risk_per_trade_pct: 0.01      # fraction of equity to risk per trade (1%)
+  max_concurrent_positions: 2
+  daily_loss_limit_pct: 0.03    # halt for the day if total loss reaches −3% of start-of-day equity
+  cooldown_after_loss_minutes: 60
+  no_entry_before_minutes: 15   # wait this many minutes after market open (9:45 AM ET)
+  no_entry_after_minutes: 15    # no new entries this many minutes before close (3:45 PM ET)
+
+backtest:
+  slippage_bps: 0.5   # one-way slippage in basis points (0.5 bps per side)
+  commission: 0.0     # Alpaca is commission-free for equities

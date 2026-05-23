@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.parquet
+data/
+backtest_results/
+*.db
+*.sqlite
+.DS_Store
+.pytest_cache/
+.coverage
+htmlcov/
