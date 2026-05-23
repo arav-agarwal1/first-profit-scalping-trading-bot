@@ -85,12 +85,12 @@ class LiveRunner:
 
         self.trading_client = TradingClient(
             api_key=config.alpaca_key,
-            api_secret=config.alpaca_secret,
+            secret_key=config.alpaca_secret,
             paper=is_paper,
         )
         self.data_stream = StockDataStream(
             api_key=config.alpaca_key,
-            api_secret=config.alpaca_secret,
+            secret_key=config.alpaca_secret,
         )
 
         self.bars: dict[str, list[dict]] = {s: [] for s in config.universe.symbols}

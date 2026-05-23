@@ -43,7 +43,7 @@ def fetch_bars(
 
     logger.info(f"Fetching 5-min bars for {symbol} {start} → {end} from Alpaca")
 
-    client = StockHistoricalDataClient(api_key=api_key, api_secret=api_secret)
+    client = StockHistoricalDataClient(api_key=api_key, secret_key=api_secret)
 
     request = StockBarsRequest(
         symbol_or_symbols=symbol,
