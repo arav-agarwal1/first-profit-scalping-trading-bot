@@ -7,7 +7,7 @@ build/
 .venv/
 venv/
 *.parquet
-data/
+/data/
 backtest_results/
 *.db
 *.sqlite
