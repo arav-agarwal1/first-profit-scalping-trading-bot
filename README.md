@@ -69,7 +69,7 @@ Entry fires when **all** of the following are true on the just-closed bar:
 
 ```bash
 git clone https://github.com/arav-agarwal1/first-profit-scalping-trading-bot
-cd trading-bot
+cd first-profit-scalping-trading-bot
 make install
 ```
 
@@ -103,8 +103,8 @@ Edit `.env`:
 ```
 APCA_API_KEY_ID_PAPER=your_paper_key_id
 APCA_API_SECRET_KEY_PAPER=your_paper_secret
-APCA_API_KEY_ID_LIVE=           # leave blank until Phase 4
-APCA_API_SECRET_KEY_LIVE=       # leave blank until Phase 4
+APCA_API_KEY_ID_LIVE=           # leave blank until Phase 3
+APCA_API_SECRET_KEY_LIVE=       # leave blank until Phase 3
 DISCORD_WEBHOOK_URL=your_discord_webhook_url_or_leave_blank
 MODE=paper
 I_UNDERSTAND_REAL_MONEY=no
@@ -237,7 +237,7 @@ no bugs or unexpected behavior.
 When you are confident in the paper results and the bot's stability:
 
 1. Fund your Alpaca live account with a small amount you are comfortable
-   losing entirely (the brief recommends starting with $1,000–$2,000).
+   losing entirely (we suggest starting with $1,000–$2,000).
 2. Get live API keys from Alpaca's **Live Trading** environment (separate
    keys from paper).
 3. Edit `.env`:
@@ -251,8 +251,8 @@ I_UNDERSTAND_REAL_MONEY=yes
 
 4. Run `make live`.
 
-The bot will refuse to start if `I_UNDERSTAND_REAL_MONEY` is not exactly
-`yes`. This is intentional. You must set it explicitly every time.
+The bot will refuse to start in live mode unless `I_UNDERSTAND_REAL_MONEY` is set
+to `yes` (case-insensitive). This is intentional.
 
 Monitor closely for the first two weeks. Check fills, slippage, and Discord
 alerts daily.
@@ -287,7 +287,7 @@ Before your first live run, verify:
 ## Project structure
 
 ```
-trading-bot/
+first-profit-scalping-trading-bot/
 ├── config.yaml              # all strategy parameters — edit here, not in code
 ├── .env                     # secrets (gitignored, never committed)
 ├── .env.example             # template for .env
@@ -312,6 +312,7 @@ trading-bot/
 │       └── alerts.py        # Discord alerts with rate limiting
 └── tests/
     ├── test_indicators.py
+    ├── test_config.py
     ├── test_risk_guards.py
     ├── test_order_manager.py
     ├── test_backtest.py
@@ -331,8 +332,9 @@ validate the full system — including fills, reconciliation, and Discord alerts
 **Can I change the symbol universe?**
 
 Yes — edit `universe.symbols` in `config.yaml`. Stick to liquid, large-cap
-US equities. Illiquid stocks will have wide spreads that the strategy's
-spread filter will block most of the time anyway.
+US equities. Illiquid stocks have wide spreads that eat into the small
+take-profit targets. (`entry.max_spread_pct` exists in the config for a
+future spread filter but is not enforced yet.)
 
 **The backtest shows a great Sharpe ratio. Should I trust it?**
 

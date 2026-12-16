@@ -11,8 +11,8 @@ Costs modeled:
   - Slippage: config.backtest.slippage_bps per side, applied to entry and exit
   - Commission: config.backtest.commission (default 0 — Alpaca is free)
 
-Spread check is skipped in the backtester (we only have OHLCV, not L1 quotes).
-The live runner enforces the spread guard against real bid-ask data.
+No spread check is applied (the backtester only has OHLCV bars, and the
+live runner does not enforce entry.max_spread_pct yet either).
 """
 
 import csv
