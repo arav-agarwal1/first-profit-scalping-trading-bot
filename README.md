@@ -360,3 +360,7 @@ fight over position state. Use one instance per account.
 Built as an educational project. Strategy logic is intentionally simple —
 the goal is to learn the full pipeline from backtest to live, not to discover
 alpha.
+
+## License
+
+[MIT](LICENSE)
